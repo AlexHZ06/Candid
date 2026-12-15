@@ -47,6 +47,35 @@ public class BookingSlotsTableRepo {
 
     }
 
+    public List<BookingSlotsTableEntity> getUserBookingSlots(long userId){
+
+        String sql = """
+                select *
+                from  bookingslotstable
+                where clientid = ?;
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+
+            return new BookingSlotsTableEntity(
+                    rs.getLong("slotid"),
+                    rs.getInt("startslot"),
+                    rs.getInt("endslot"),
+                    rs.getDate("dateofshoot"),
+                    rs.getLong("clientid"),
+                    rs.getLong("photographerid"),
+                    rs.getString("status"),
+                    rs.getString("message"),
+                    rs.getString("address"),
+                    rs.getDouble("latitude"),
+                    rs.getDouble("longitude"),
+                    rs.getString("category")
+            );
+
+        }, userId);
+
+    }
+
     public int setStatus (String status, long bookingId){
 
         String sql = """
@@ -128,6 +157,35 @@ public class BookingSlotsTableRepo {
             """;
 
         return jdbcTemplate.update(sql, entity.getMessage(), entity.getAddress(), entity.getLatitude(), entity.getLongitude(),entity.getCategory(), entity.getSlotid());
+
+    }
+
+    public BookingSlotsTableEntity getBookingSlotsTableEntity(long slotid){
+
+        String sql = """
+                select *
+                from bookingslotstable
+                where slotid = ?;
+                """;
+
+        return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
+
+            return new BookingSlotsTableEntity(
+                    rs.getLong("slotid"),
+                    rs.getInt("startslot"),
+                    rs.getInt("endslot"),
+                    rs.getDate("dateofshoot"),
+                    rs.getLong("clientid"),
+                    rs.getLong("photographerid"),
+                    rs.getString("status"),
+                    rs.getString("message"),
+                    rs.getString("address"),
+                    rs.getDouble("latitude"),
+                    rs.getDouble("longitude"),
+                    rs.getString("category")
+            );
+
+        }, slotid);
 
     }
 

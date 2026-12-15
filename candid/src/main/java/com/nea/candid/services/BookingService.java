@@ -9,6 +9,7 @@ import com.nea.candid.services.database.BookingDbService;
 import org.apache.coyote.Response;
 import org.springframework.stereotype.Service;
 
+import java.awt.print.Book;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -26,6 +27,21 @@ public class BookingService {
 
     public BookingService(BookingDbService bookingDbService) {
         this.bookingDbService = bookingDbService;
+    }
+
+    public ResponseBody getUserBookings(long userId){
+
+        try{
+
+            return ResponseBody.success(bookingDbService.getUserBookingSlots(userId), 955);
+
+        }catch(Exception e){
+
+            e.printStackTrace();
+            return ResponseBody.error("no bookings", 903);
+
+
+        }
     }
 
     public ResponseBody addChangesToSchedule(List<List<SchedulesTableEntity>> schedules, long photographerId) {
@@ -379,6 +395,51 @@ public class BookingService {
             return ResponseBody.error("no details updated", 903);
 
         }
+
+    }
+
+    public ResponseBody requestCancelation(long id, String userType){
+
+        try{
+
+            if(userType.equals("client")){
+
+                bookingDbService.requestCancelClient(id);
+
+            }
+            else if(userType.equals("photographer")){
+
+                bookingDbService.requestCancelPhoto(id);
+
+            }
+
+            return ResponseBody.success("added details", 955);
+
+        }catch(Exception e){
+
+            return ResponseBody.error("no details updated", 903);
+
+        }
+
+    }
+
+    public ResponseBody acceptCancel(long bookingId, String userType){
+
+        BookingSlotsTableEntity slots = bookingDbService.getBookingSlotsTable(bookingId);
+
+        if(userType.equals("client") && slots.getStatus().equals("reqphotocancel")){
+
+            bookingDbService.cancelBooking(bookingId);
+            return ResponseBody.success("added details", 955);
+
+        }else if(userType.equals("photographer") && slots.getStatus().equals("reqclientcancel")){
+
+            bookingDbService.cancelBooking(bookingId);
+            return ResponseBody.success("added details", 955);
+
+        }
+
+        return ResponseBody.error("no details updated", 903);
 
     }
 

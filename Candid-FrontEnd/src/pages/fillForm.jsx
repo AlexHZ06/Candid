@@ -111,6 +111,9 @@ function FormFill(){
 
     function submit(){
 
+        console.log(responses)
+        console.log(questions)
+
         if(Object.keys(responses).length !== questions.length){
 
             setErrorText("must answer all questions")
@@ -234,19 +237,28 @@ function FormFill(){
     return(
         <div className="
         
-            w-screen 
+            
             min-h-screen
             flex
             flex-col
             items-center 
         
         "> 
-            <CHeader active=""/>
+            <div className="
+            
+                fixed
+                w-full
+                bg-white
+
+            ">
+                <CHeader active=""/>
+            </div>
+            
             <div className="
             
                 p-3
                 w-[150vh]
-                h-[75vh]
+                2xlh-[75vh]
                 mt-15
                 overflow-y-scroll
                 [&::-webkit-scrollbar]:hidden
@@ -307,7 +319,11 @@ function FormFill(){
 
                                             
                             ">{question.question}</p>
-                            <textarea onChange={(e) => {responses[question.questionid] = e.target.value}} placeholder="Type Response here" className="
+                            <textarea onChange={(e) => {responses[question.questionid] = e.target.value
+
+                                console.log(e.target.value + question.questionid) 
+
+                            }} placeholder="Type Response here" className="
                             
                                 p-4
                                 w-9/10
@@ -362,6 +378,8 @@ function FormFill(){
 
                     shadow-[0_0px_10px_rgba(0,0,0,0.25)]
 
+
+                    mb-10
                     active:bg-white
                     active:text-black
 

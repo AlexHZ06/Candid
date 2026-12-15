@@ -6,10 +6,13 @@ import com.nea.candid.data.dbEnties.SchedulesTableEntity;
 import com.nea.candid.repositories.BookingSlotsTableRepo;
 import com.nea.candid.repositories.ResponsesTableRepo;
 import com.nea.candid.repositories.SchedulesTableRepo;
+import org.apache.coyote.Response;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -24,6 +27,18 @@ public class BookingDbService {
         this.bookingSlotsTableRepo = bookingSlotsTableRepo;
         this.schedulesTableRepo = schedulesTableRepo;
         this.responsesTableRepo = responsesTableRepo;
+    }
+
+    public List<BookingSlotsTableEntity> getUserBookingSlots(long userid) {
+
+        List<BookingSlotsTableEntity> bookingSlotsTableEntities = bookingSlotsTableRepo.getUserBookingSlots(userid);
+        if(bookingSlotsTableEntities.isEmpty()){
+
+            throw new RuntimeException("No booking slots found");
+
+        }
+        return bookingSlotsTableEntities;
+
     }
 
     public List<SchedulesTableEntity> getScheduleByDay(int day, long photographerId) {
@@ -138,6 +153,30 @@ public class BookingDbService {
 
     }
 
+    public void requestCancelClient(long bookingId){
+
+        try {
+            bookingSlotsTableRepo.setStatus("reqclientcancel",bookingId);
+        }catch(Exception e){
+
+            throw new RuntimeException("set request failed");
+
+        }
+
+    }
+
+    public void requestCancelPhoto(long bookingId){
+
+        try {
+            bookingSlotsTableRepo.setStatus("reqphotocancel",bookingId);
+        }catch(Exception e){
+
+            throw new RuntimeException("set request failed");
+
+        }
+
+    }
+
     public void setRejected(long bookingId){
 
         try {
@@ -145,6 +184,24 @@ public class BookingDbService {
         }catch(Exception e){
 
             throw new RuntimeException("set accepted failed");
+
+        }
+
+    }
+
+    public BookingSlotsTableEntity getBookingSlotsTable(long bookingId){
+
+        return bookingSlotsTableRepo.getBookingSlotsTableEntity(bookingId);
+
+    }
+
+    public void cancelBooking(long bookingId){
+
+        try {
+            bookingSlotsTableRepo.setStatus("canceled",bookingId);
+        }catch(Exception e){
+
+            throw new RuntimeException("set canceled failed");
 
         }
 

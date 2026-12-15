@@ -18,12 +18,19 @@ function Gallery(){
 
         fetch("/api/album/getallalbums", {
 
-            method:"GET",
+            method:"POST",
             headers:{
 
-                auth: localStorage.getItem("jwt")
+                auth: localStorage.getItem("jwt"),
+                "Content-Type": "application/json",
 
-            }
+            },
+            body:JSON.stringify({
+
+                userId:tokenService.decodeUserId()
+
+
+            })
         }).then(response => response.json()).then(data => {
 
             setAlbums(data.data)
@@ -98,7 +105,7 @@ function Gallery(){
                             <Link to={`/album/${album.albumid}/${album.albumname}`} key={album.albumid} className="
                             
                                 bg-neutral-200
-                                w-full
+                                w-50
                                 aspect-square
                                 rounded-xl
                                 shadow-[0_0px_10px_rgba(0,0,0,0.25)]

@@ -497,23 +497,6 @@ function ClientPage() {
                         <Radial onClick={()=>{radialClick("Completed")}} text="Completed" active={active}/>
                         <Radial onClick={()=>{radialClick("Cancelled")}} text="Cancelled" active={active}/>
 
-                        <select onChange={(e) => setActiveTag(e.target.value)} defaultValue={""} name="" className="
-                            border
-                            border-neutral-400
-                            w-fit
-                            pl-3
-                            pr-3
-                            rounded-xl
-                            whitespace-nowrap
-                            hover:shadow-[0_0px_10px_rgba(0,0,0,0.25)]
-
-                            xl:p-0
-                        ">
-                            <option disabled value="">Order By</option>
-                            <option value="Newest">Newest</option>
-                            <option value="Oldest">Oldest</option>
-                            <option value="Urgency">Urgency</option>                      
-                        </select>
                     </div>
                 </div>
                 <div className="

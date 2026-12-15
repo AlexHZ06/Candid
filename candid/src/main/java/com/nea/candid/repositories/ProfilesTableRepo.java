@@ -96,6 +96,8 @@ public class ProfilesTableRepo {
 
     public ProfilesTableEntity getProfileById(long profileId){
 
+        System.out.println(profileId);
+
         String sql = """
                 select *
                 from profilestable

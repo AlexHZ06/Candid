@@ -26,8 +26,8 @@ public class PhotosTableRepo {
 
         String sql = """
                 
-                insert into photostable(userid, photoname, description, category, dateposted, photourl, thumbnailurl, filesize, width, height, globalEmbeddedVector)
-                values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                insert into photostable(userid, photoname, description, category, dateposted, photourl, thumbnailurl, globalEmbeddedVector)
+                values(?, ?, ?, ?, ?, ?, ?, ?)
                 returning photoid
                 """;
 
@@ -42,7 +42,7 @@ public class PhotosTableRepo {
                 values(?,?);
                 """;
 
-        return jdbcTemplate.batchUpdate(sql, new BatchPreparedStatementSetter(){
+        return jdbcTemplate.batchUpdate(sql, new BatchPreparedStatementSetter() {
 
             @Override
             public void setValues(PreparedStatement ps, int i) throws SQLException {
@@ -59,20 +59,20 @@ public class PhotosTableRepo {
 
     }
 
-    public PhotosTableEntity getPhotoById(long photoid){
+    public PhotosTableEntity getPhotoById(long photoid) {
 
         String sql = """
-                select * 
-                from photostable
-                where photoid = ?;
-        """;
+                        select * 
+                        from photostable
+                        where photoid = ?;
+                """;
 
         return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
 
             Array sqlArray = rs.getArray("globalembeddedvector");
             Float[] boxed = (Float[]) sqlArray.getArray();
             float[] vector = new float[23];
-            for(int i = 0; i < vector.length; i++){
+            for (int i = 0; i < vector.length; i++) {
 
                 vector[i] = boxed[i].floatValue();
 
@@ -90,21 +90,20 @@ public class PhotosTableRepo {
                     vector
             );
 
-        },photoid);
+        }, photoid);
 
     }
 
-    public List<PhotosTableEntity> getPhotosForFeed(List<String> tags, List<Long> userid, String category, int minTags, List<Long> excludeId){
+    public List<PhotosTableEntity> getPhotosForFeed(List<String> tags, List<Long> userid, String category, int minTags, List<Long> excludeId) {
 
         String tagsPlaceHolder = "";
-        for(int i = 0; i < tags.size(); i++){
+        for (int i = 0; i < tags.size(); i++) {
 
-            if(i == tags.size() -1){
+            if (i == tags.size() - 1) {
 
                 tagsPlaceHolder += "?";
 
-            }
-            else {
+            } else {
 
                 tagsPlaceHolder += "?,";
 
@@ -112,14 +111,13 @@ public class PhotosTableRepo {
 
         }
         String excludesPlaceHolder = "";
-        for(int i = 0; i < excludeId.size(); i++){
+        for (int i = 0; i < excludeId.size(); i++) {
 
-            if(i == excludeId.size()-1){
+            if (i == excludeId.size() - 1) {
 
                 excludesPlaceHolder += "?";
 
-            }
-            else {
+            } else {
 
                 excludesPlaceHolder += "?,";
 
@@ -127,14 +125,13 @@ public class PhotosTableRepo {
 
         }
         String usersPlaceHolder = "";
-        for(int i = 0; i < userid.size(); i++){
+        for (int i = 0; i < userid.size(); i++) {
 
-            if(i == userid.size()-1){
+            if (i == userid.size() - 1) {
 
                 usersPlaceHolder += "?";
 
-            }
-            else {
+            } else {
 
                 usersPlaceHolder += "?,";
 
@@ -143,15 +140,15 @@ public class PhotosTableRepo {
         }
 
         String conditionalSql = "";
-        if(!excludesPlaceHolder.isEmpty()){
+        if (!excludesPlaceHolder.isEmpty()) {
 
             conditionalSql = """
                     and photostable.photoid not in (
                     """
-                    +excludesPlaceHolder +
+                    + excludesPlaceHolder +
                     """
-                    )
-                    """;
+                            )
+                            """;
 
         }
 
@@ -166,46 +163,46 @@ public class PhotosTableRepo {
                 and tagstable.tagname in ("""
                 + tagsPlaceHolder +
                 """
-                )
-                """
+                        )
+                        """
                 + conditionalSql +
                 """
-                and photostable.userid in (
-                """
+                        and photostable.userid in (
+                        """
                 + usersPlaceHolder +
                 """
-                )
-                group by photostable.photoid
-                having count(distinct tagstable.tagname) >= ?;
-                """;
+                        )
+                        group by photostable.photoid
+                        having count(distinct tagstable.tagname) >= ?;
+                        """;
 
         Object[] params = new Object[tags.size() + userid.size() + excludeId.size() + 2];
         params[0] = category;
         params[params.length - 1] = minTags;
         int finalIndex;
-        for(finalIndex = 1; finalIndex <= tags.size(); finalIndex++){
+        for (finalIndex = 1; finalIndex <= tags.size(); finalIndex++) {
 
             params[finalIndex] = tags.get(finalIndex - 1);
 
         }
-        for(int i = 0; i < excludeId.size(); i++){
+        for (int i = 0; i < excludeId.size(); i++) {
 
             params[finalIndex] = excludeId.get(i);
             finalIndex++;
 
         }
-        for(int i = 0; i < userid.size(); i++){
+        for (int i = 0; i < userid.size(); i++) {
 
-                params[finalIndex] = userid.get(i);
-                finalIndex++;
+            params[finalIndex] = userid.get(i);
+            finalIndex++;
         }
 
-        return jdbcTemplate.query(sql ,params, (rs, rowNum) -> {
+        return jdbcTemplate.query(sql, params, (rs, rowNum) -> {
 
             Array sqlArray = rs.getArray("globalembeddedvector");
             Float[] boxed = (Float[]) sqlArray.getArray();
             float[] vector = new float[23];
-            for(int i = 0; i < vector.length; i++){
+            for (int i = 0; i < vector.length; i++) {
 
                 vector[i] = boxed[i].floatValue();
 
@@ -227,7 +224,7 @@ public class PhotosTableRepo {
 
     }
 
-    public List<PhotosTableEntity> getPreferencePhotos(int amount){
+    public List<PhotosTableEntity> getPreferencePhotos(int amount) {
 
         String sql = """
                 select *
@@ -242,7 +239,7 @@ public class PhotosTableRepo {
             Array sqlArray = rs.getArray("globalembeddedvector");
             Float[] boxed = (Float[]) sqlArray.getArray();
             float[] vector = new float[23];
-            for(int i = 0; i < vector.length; i++){
+            for (int i = 0; i < vector.length; i++) {
 
                 vector[i] = boxed[i].floatValue();
 
@@ -260,7 +257,7 @@ public class PhotosTableRepo {
                     vector
             );
 
-        },amount);
+        }, amount);
 
     }
 
@@ -268,14 +265,14 @@ public class PhotosTableRepo {
     public List<PhotosTableEntity> getFeedPhotos(List<String> words, List<Long> excludeIds, String category, float minPrice, float maxPrice, List<Long> validPhotographers, int neededWords) {
 
         StringBuilder sql = new StringBuilder("""
-        SELECT DISTINCT photostable.*
-        FROM photostable
-        WHERE EXISTS (
-            SELECT 1
-            FROM unnest(string_to_array(photostable.category, ',')) AS c(value)
-            WHERE TRIM(c.value) = ?
-        )
-        """);
+                SELECT DISTINCT photostable.*
+                FROM photostable
+                WHERE EXISTS (
+                    SELECT 1
+                    FROM unnest(string_to_array(photostable.category, ',')) AS c(value)
+                    WHERE TRIM(c.value) = ?
+                )
+                """);
 
         List<Object> params = new ArrayList<>();
 
@@ -284,15 +281,14 @@ public class PhotosTableRepo {
         if (!words.isEmpty()) {
 
             sql.append("""
-            AND (
-                SELECT COUNT(DISTINCT keywordstable.word)
-                FROM keywordstable
-                WHERE keywordstable.photoid = photostable.photoid
-                AND keywordstable.word IN (
-            """);
+                    AND (
+                        SELECT COUNT(DISTINCT keywordstable.word)
+                        FROM keywordstable
+                        WHERE keywordstable.photoid = photostable.photoid
+                        AND keywordstable.word IN (
+                    """);
 
-            sql.append(String.join(", ",
-                    Collections.nCopies(words.size(), "?")));
+            sql.append(String.join(", ", Collections.nCopies(words.size(), "?")));
 
             sql.append(")) >= ? ");
 
@@ -304,8 +300,7 @@ public class PhotosTableRepo {
 
             sql.append(" AND photostable.photoid NOT IN (");
 
-            sql.append(String.join(", ",
-                    Collections.nCopies(excludeIds.size(), "?")));
+            sql.append(String.join(", ", Collections.nCopies(excludeIds.size(), "?")));
 
             sql.append(") ");
 
@@ -316,8 +311,7 @@ public class PhotosTableRepo {
 
             sql.append(" AND photostable.userid IN (");
 
-            sql.append(String.join(", ",
-                    Collections.nCopies(validPhotographers.size(), "?")));
+            sql.append(String.join(", ", Collections.nCopies(validPhotographers.size(), "?")));
 
             sql.append(") ");
 
@@ -325,12 +319,12 @@ public class PhotosTableRepo {
         }
 
         sql.append("""
-        AND EXISTS (
-            SELECT 1
-            FROM catpricetable
-            WHERE catpricetable.userid = photostable.userid
-            AND catpricetable.category = ?
-        """);
+                AND EXISTS (
+                    SELECT 1
+                    FROM catpricetable
+                    WHERE catpricetable.userid = photostable.userid
+                    AND catpricetable.category = ?
+                """);
 
         params.add(category);
 
@@ -350,40 +344,34 @@ public class PhotosTableRepo {
 
         sql.append(") ");
 
-        // Execute query
-        return jdbcTemplate.query(
-                sql.toString(),
-                (rs, rowNum) -> {
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
 
-                    Array sqlArray = rs.getArray("globalembeddedvector");
+            Array sqlArray = rs.getArray("globalembeddedvector");
 
-                    Float[] boxed = (Float[]) sqlArray.getArray();
+            Float[] boxed = (Float[]) sqlArray.getArray();
 
-                    float[] vector = new float[23];
+            float[] vector = new float[23];
 
-                    for (int i = 0; i < vector.length; i++) {
+            for (int i = 0; i < vector.length; i++) {
 
-                        vector[i] = boxed[i].floatValue();
+                vector[i] = boxed[i].floatValue();
 
-                    }
+            }
 
-                    return new PhotosTableEntity(
-                            rs.getLong("photoid"),
-                            rs.getLong("userid"),
-                            rs.getString("photoname"),
-                            rs.getString("description"),
-                            rs.getString("category"),
-                            rs.getDate("dateposted"),
-                            rs.getString("photourl"),
-                            rs.getString("thumbnailurl"),
-                            vector
+            return new PhotosTableEntity(
+
+                    rs.getLong("photoid"),
+                    rs.getLong("userid"),
+                    rs.getString("photoname"),
+                    rs.getString("description"),
+                    rs.getString("category"),
+                    rs.getDate("dateposted"),
+                    rs.getString("photourl"),
+                    rs.getString("thumbnailurl"),
+                    vector
                     );
-
-                },
-                params.toArray()
-        );
+        }, params.toArray());
     }
-
 
 
 }

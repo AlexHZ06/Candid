@@ -533,7 +533,6 @@ function MakeBooking() {
                 endslot: newSlot[0].endslot,
                 clientid: 0,
                 photographerid: photographerId,
-                status: "",
                 dateofshoot: dayOfShoot
 
             })
@@ -1566,7 +1565,7 @@ function MakeBooking() {
                         active:text-black
                     
                     ">Save</button>
-                    <Link to={"/profiles"} className="
+                    <button onClick={()=>{navigate(-1)}} className="
                     
                         bg-black
                         text-white
@@ -1586,7 +1585,7 @@ function MakeBooking() {
                         active:bg-white
                         active:text-black
                     
-                    ">Back</Link>
+                    ">Back</button>
                 </div>
 
             </div>

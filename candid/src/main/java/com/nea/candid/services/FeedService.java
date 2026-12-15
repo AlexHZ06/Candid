@@ -63,6 +63,11 @@ public class FeedService {
         if(search != ""){
 
             keyWords = keyWordService.extractKeywords(search);
+            for(int i = 0; i < keyWords.size(); i++){
+
+                System.out.println(keyWords.get(i));
+
+            }
             neededWords = keyWords.size();
 
         }
@@ -73,32 +78,51 @@ public class FeedService {
         List<Long> idList = new ArrayList<>();
         List<List<PhotoRecoObject>> feed = new ArrayList<>();
 
-        while(totalPhotos < totalFeed) {
+        while(totalPhotos < totalFeed)  {
 
             System.out.println("loop");
             List<PhotosTableEntity> images = photosTableRepo.getFeedPhotos(keyWords, idList, category, minPrice, maxPrice, validPhotographers, neededWords);
             List<PhotosTableEntity> photos = new ArrayList<>();
             System.out.println(images.size());
 
-            for(int i = 0; i < images.size(); i++){
-
+            for(int i = 0; i < images.size() && totalPhotos < totalFeed; i++){
                 idList.add(images.get(i).getPhotoid());
                 photos.add(images.get(i));
-                totalPhotos += photos.size();
-                System.out.println("photo " + images.get(i).getPhotourl());
-
             }
+
+            totalPhotos += photos.size();
 
             if(neededWords > 0){
 
                 neededWords--;
 
             }
-            feed.add(recommendationService.makePhotoRecoObjects(photos, profile.getDislikesvector(), profile.getPreferencevector()));
+            System.out.println("Photos before recommendation: " + photos.size());
+
+            List<PhotoRecoObject> recommendations =
+                    recommendationService.makePhotoRecoObjects(
+                            photos,
+                            profile.getDislikesvector(),
+                            profile.getPreferencevector()
+                    );
+
+            System.out.println("Recommendations returned: " + recommendations.size());
+
+            feed.add(recommendations);
 
         }
 
-        return ResponseBody.success(feed, 955);
+        if(!feed.isEmpty()){
+
+            return ResponseBody.success(feed, 955);
+
+        }
+        else{
+
+            return ResponseBody.error("no feed images", 903);
+
+        }
+
 
     }
 

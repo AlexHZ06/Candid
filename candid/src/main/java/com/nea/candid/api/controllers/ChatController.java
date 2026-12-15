@@ -12,25 +12,25 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/chat")
-public class ChatsController {
+public class ChatController {
 
     private final ChatService chatService;
 
-    public ChatsController(ChatService chatService) {
+    public ChatController(ChatService chatService) {
         this.chatService = chatService;
     }
 
     @PostMapping("/getchats")
-    public ResponseBody getChats(@RequestBody Map<String, Long> body) {
+    public ResponseBody getChats(@RequestBody Map<String, Long> requestBody) {
 
-        return chatService.getChats(body.get("bookingId"));
+        return chatService.getChats(requestBody.get("bookingId"));
 
     }
 
     @PostMapping("/addchat")
-    public ResponseBody addChat(@RequestBody ChatsTableEntity body) {
+    public ResponseBody addChats(@RequestBody ChatsTableEntity requestBody) {
 
-        return chatService.addChat(body.getChatmessage(), body.getBookingid());
+        return chatService.addChat(requestBody);
 
     }
 

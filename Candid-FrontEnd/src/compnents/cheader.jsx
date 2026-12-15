@@ -14,6 +14,7 @@ function CHeader({active}){
             pr-4
             h-15
             items-center
+            bg-white
         
         `}>
 
@@ -52,7 +53,7 @@ function CHeader({active}){
                 ${active === "Search" ? "text-black" : "text-neutral-500 hover:text-black"}
             `}
             >Search</Link>
-            <Link to={"/temp"} className={`
+            <Link to={"/clientbookings"} className={`
             
                 flex-1
                 xl:pr-4

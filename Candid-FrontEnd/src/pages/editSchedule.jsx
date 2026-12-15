@@ -114,8 +114,8 @@ function EditSchedule(){
             const updated = prev.map(day => [...day])
 
             for (let i = 0; i < retrievedSchedule.length; i++) {
-                let slot = retrievedSchedule[i].startslot
-                const end = retrievedSchedule[i].endslot
+                let slot = retrievedSchedule[i].startSlot
+                const end = retrievedSchedule[i].endSlot
                 const day = retrievedSchedule[i].dayofweek
 
                 while (slot <= end) {

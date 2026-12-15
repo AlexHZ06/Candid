@@ -22,7 +22,7 @@ function BookingDetails() {
     
     const jwt = new jwtService()
     const navigate = new useNavigate();
-
+    const [coord, setCoord] = useState([])
     function submitAddress() {
 
         addressString = addressLine1.current.value + ", " + addressLine2.current.value + ", " + townCity.current.value + ", " + postCode.current.value + ", " + country.current.value
@@ -188,7 +188,7 @@ function BookingDetails() {
 
                             if(d.success){
 
-                                navigate("/temp")
+                                navigate("/profiles")
 
                             }else{
 
@@ -208,7 +208,7 @@ function BookingDetails() {
 
             }else{
 
-                navigate("/temp")
+                navigate("/profiles")
 
             }
 
@@ -271,9 +271,10 @@ function BookingDetails() {
                     <p className="
 
                             mt-20
-                            text-2xl    
-                            pt-10
-                            xl:mt-3
+                            2xl:text-2xl   
+                            text-[3vh] 
+                            pt-5
+                            xl:mt-0
 
                         ">Enter base location of profile</p>
                     <div className="
@@ -291,7 +292,8 @@ function BookingDetails() {
 
                                 border-2
 
-                                h-12
+                                2xl:h-12
+                                h-10
                                 rounded-md
                                 w-[30vh]
                                 pl-2
@@ -311,14 +313,15 @@ function BookingDetails() {
 
                                 border-2
 
-                                h-12
+                                
                                 rounded-md
                                 w-[30vh]
                                 pl-2
                                 border-neutral-500
 
                                 hover:border-black
-
+                                2xl:h-12
+                                h-10
                                 transition
                                 duration-100
 
@@ -331,14 +334,15 @@ function BookingDetails() {
 
                                 border-2
 
-                                h-12
+                                
                                 rounded-md
                                 w-[30vh]
                                 pl-2
                                 border-neutral-500
 
                                 hover:border-black
-
+                                2xl:h-12
+                                h-10
                                 transition
                                 duration-100
 
@@ -351,12 +355,13 @@ function BookingDetails() {
 
                                 border-2
 
-                                h-12
+                                
                                 rounded-md
                                 w-[30vh]
                                 pl-2
                                 border-neutral-500
-
+                                2xl:h-12
+                                h-10
                                 hover:border-black
 
                                 transition
@@ -371,12 +376,13 @@ function BookingDetails() {
 
                                 border-2
 
-                                h-12
+                                
                                 rounded-md
                                 w-[30vh]
                                 pl-2
                                 border-neutral-500
-
+                                2xl:h-12
+                                h-10
                                 hover:border-black
 
                                 transition
@@ -388,14 +394,6 @@ function BookingDetails() {
 
                             "/>
                     </div>
-                    <button className="
-
-                                text-neutral-500
-                                hover:text-black
-                                active:text-neutral-500
-                                pt-5
-
-                        ">Use User's base location</button>
                     <p className="
 
                                 text-red-600
@@ -439,7 +437,8 @@ function BookingDetails() {
                     flex
                     flex-col
                     items-center
-                    mt-10
+                    2xl:mt-10
+                    mt-2
                     ${active === "other" ? "" : "hidden"}
 
                 `}>
@@ -448,12 +447,14 @@ function BookingDetails() {
                         border-2
                         border-neutral-300
                         shadow-[0_0px_10px_rgba(0,0,0,0.25)]
-                        w-[90vh]
-                        h-[30vh]
+                        2xl:w-[90vh]
+                        2xl:h-[30vh]
                         rounded-xl
                         flex
                         flex-col
                         items-center
+                        w-[150vh]
+                        h-[35vh]
 
                     ">
                         <p className="
@@ -490,13 +491,15 @@ function BookingDetails() {
                         border-2
                         border-neutral-300
                         shadow-[0_0px_10px_rgba(0,0,0,0.25)]
-                        w-[90vh]
-                        h-[20vh]
+                        2xl:w-[90vh]
+                        2xl:h-[20vh]
                         rounded-xl
                         flex
                         flex-col
                         items-center
                         mt-10
+                        w-[150vh]
+                        h-[25vh]
                     
                     ">
                         <p className="
@@ -512,16 +515,17 @@ function BookingDetails() {
                         <div className="
                         
                             border-b-2
-                            w-[80vh]
+                            2xl:w-[80vh]
                             border-neutral-300
-                            h-[8vh]
+                            2xl:h-[8vh]
                             flex
                             gap-1
                             shrink-0
                             flex-row
                             overflow-y-auto
                             items-center
-
+                            w-[140vh]
+                            h-[15vh]
                         
                         ">  
                             <Radial active={activeCat} onClick={()=>categoryClick("Wedding")} text={"Wedding"}/>
@@ -583,7 +587,8 @@ function BookingDetails() {
                         active:bg-white
                         active:text-black
 
-                        mt-10
+                        2xl:mt-10
+                        mt-0
 
                     ">Submit</button>
                 </div>

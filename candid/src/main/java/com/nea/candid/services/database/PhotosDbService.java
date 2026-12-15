@@ -3,6 +3,7 @@ package com.nea.candid.services.database;
 import com.nea.candid.data.dbEnties.AlbumsTableEntity;
 import com.nea.candid.data.dbEnties.CatPriceTableEntity;
 import com.nea.candid.data.dbEnties.PhotosTableEntity;
+import com.nea.candid.data.dbEnties.UsersTableEntity;
 import com.nea.candid.data.dto.ResponseBody;
 import com.nea.candid.repositories.*;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -194,5 +195,6 @@ public class PhotosDbService {
         return result;
 
     }
+
 
 }

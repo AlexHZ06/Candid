@@ -19,9 +19,10 @@ public class RecommendationController {
 
 
     @PostMapping("/client/updatevector")
-    public ResponseBody updatePreferenceVectors(HttpServletRequest request, @RequestParam long photoId, @RequestParam String interaction ){
+    public ResponseBody updatePreferenceVectors(@RequestParam long photoId, @RequestParam String interaction, @RequestParam long id){
 
-        return recommendationService.reCalcPreferenceVector((Long)request.getAttribute("userId"), photoId, interaction);
+
+        return recommendationService.reCalcPreferenceVector(id, photoId, interaction);
 
     }
 

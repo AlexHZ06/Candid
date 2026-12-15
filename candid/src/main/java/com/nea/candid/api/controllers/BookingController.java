@@ -1,5 +1,6 @@
 package com.nea.candid.api.controllers;
 
+import com.nea.candid.data.dataObjects.SlotRequestObject;
 import com.nea.candid.data.dbEnties.BookingSlotsTableEntity;
 import com.nea.candid.data.dbEnties.SchedulesTableEntity;
 import com.nea.candid.services.BookingService;
@@ -22,12 +23,35 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    @PostMapping("/photographer/addschedule")
-    public ResponseBody addScheduleSlot(HttpServletRequest request, @RequestBody Map<String, Integer> body){
+    @PostMapping("/client/getuserbooking")
+    public ResponseBody getUserBooking(@RequestBody Map<String, Long> requestBody) {
+
+        return bookingService.getUserBookings(requestBody.get("userId"));
+
+    }
+
+    @PostMapping("/requestcancel")
+    public ResponseBody requestCancel(@RequestBody Map<String, Long> body, HttpServletRequest request){
+
+        String user = request.getAttribute("role").toString().toLowerCase();
+        return bookingService.requestCancelation(body.get("userId"), user);
+
+    }
+
+    @PostMapping("/acceptcancel")
+    public ResponseBody acceptCancel(@RequestBody Map<String, Long> body, HttpServletRequest request){
+
+        String user = request.getAttribute("role").toString().toLowerCase();
+        return bookingService.acceptCancel(body.get("userId"), user);
+
+    }
+
+    @PostMapping("/client/requestslot")
+    public ResponseBody addScheduleSlot(HttpServletRequest request, @RequestBody BookingSlotsTableEntity body){
 
         try{
 
-            return bookingService.addScheduleBlock(body.get("startSlot"), body.get("endSlot"), body.get("dayOfShoot"), Long.parseLong(request.getAttribute("userId").toString()));
+            return bookingService.requestBookingSlot(body, Long.parseLong(request.getAttribute("userId").toString()));
 
         }catch(Exception e){
 
@@ -66,15 +90,6 @@ public class BookingController {
 
     }
 
-    @PostMapping("/client/requestslot")
-    public ResponseBody requestSlot(HttpServletRequest request, @RequestBody BookingSlotsTableEntity entity){
-
-        System.out.println(entity.getDayofshoot());
-
-        return bookingService.requestBookingSlot(entity, Long.parseLong(request.getAttribute("userId").toString()));
-
-
-    }
 
     @PostMapping("/client/getweekslots")
     public ResponseBody getWeekSlots(@RequestParam LocalDate date, @RequestParam long photographerId){

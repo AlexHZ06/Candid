@@ -1,5 +1,6 @@
 package com.nea.candid.services;
 
+import com.nea.candid.data.dbEnties.ChatsTableEntity;
 import com.nea.candid.data.dto.ResponseBody;
 import com.nea.candid.services.database.ChatsDbService;
 import org.springframework.stereotype.Service;
@@ -16,17 +17,18 @@ public class ChatService {
         this.chatsDbService = chatsDbService;
     }
 
-    public ResponseBody addChat(String message, long bookingId) {
+    public ResponseBody addChat(ChatsTableEntity chatsTableEntity) {
 
         LocalDateTime now = LocalDateTime.now();
 
         try{
 
-            chatsDbService.addChat(message, bookingId, now);
+            chatsDbService.addChat(chatsTableEntity);
             return ResponseBody.success("added to database", 952);
 
         }catch(Exception e){
 
+            e.printStackTrace();
             return ResponseBody.error("chat was not sent", 903);
 
         }

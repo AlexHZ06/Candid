@@ -57,4 +57,11 @@ public class UsersDbService {
 
     }
 
+
+    public List<UsersTableEntity> getFeedPhotographers(String category, float minPrice, float maxPrice, List<Long> validPhotographers){
+
+        return usersTableRepo.getPhotographers(category, minPrice, maxPrice, validPhotographers);
+
+    }
+
 }

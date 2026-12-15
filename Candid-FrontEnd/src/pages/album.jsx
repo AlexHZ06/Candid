@@ -1,17 +1,15 @@
+
 import PHeader from "../compnents/pheader"
-import { Link } from "react-router-dom"
-import TagsCatSelection from "../compnents/tagsCatSelection"
+import { Link, useParams } from "react-router-dom"
 import { useEffect, useState } from "react"
 import { jwtService } from "../logic/jwt"
-import { useParams } from "react-router-dom"
 import Masonry from "react-masonry-css"
 
 function Album(){
 
     const tokenService = new jwtService()
     const [albums, setAlbums] = useState([])
-    const { albumId } = useParams()
-    const {albumName} = useParams()
+    const { albumId, albumName } = useParams()
     const [images, setImages] = useState([])
 
     useEffect(() => {
@@ -20,16 +18,27 @@ function Album(){
 
         fetch("/api/album/getallalbums", {
 
-            method:"GET",
+            method:"POST",
             headers:{
 
+                "Content-Type": "application/json",
                 auth: localStorage.getItem("jwt")
 
-            }
+            },
+            body:JSON.stringify({
+
+                userId:tokenService.decodeUserId()
+
+            })
         }).then(response => response.json()).then(data => {
 
-            setAlbums(data.data)
+            setAlbums(Array.isArray(data.data) ? data.data : [])
             console.log(data.data)
+
+        }).catch(error => {
+
+            console.log(error)
+            setAlbums([])
 
         })
 
@@ -50,7 +59,12 @@ function Album(){
 
         }).then(response => response.json()).then(data =>{
 
-            setImages(data.data)
+            setImages(Array.isArray(data.data) ? data.data : [])
+
+        }).catch(error => {
+
+            console.log(error)
+            setImages([])
 
         })
 
@@ -61,7 +75,7 @@ function Album(){
         <div className="
         
             w-screen 
-            min-h-screen 
+            min-h-screen
         
         
         ">
@@ -158,8 +172,8 @@ function Album(){
                             flex
                             items-center
                             justify-center
-                             hover:bg-gray-900
-      
+                            hover:bg-gray-900
+    
                             transition
                             duration-100
 
@@ -183,8 +197,8 @@ function Album(){
                             flex
                             items-center
                             justify-center
-                             hover:bg-gray-900
-      
+                            hover:bg-gray-900
+    
                             transition
                             duration-100
 
@@ -209,8 +223,8 @@ function Album(){
                             flex
                             items-center
                             justify-center
-                             hover:bg-red-700
-      
+                            hover:bg-red-700
+    
                             transition
                             duration-100
 
@@ -245,7 +259,7 @@ function Album(){
                     ">{albumName}</p>
                     <div className="
 
-                       
+                      
                         w-[140vh]
                         h-9/10
                         flex
@@ -263,17 +277,21 @@ function Album(){
                             className="flex gap-4"
                             columnClassName="flex flex-col gap-4"
                         >
-                            {images?.length > 0 ? (
+                            {images.length > 0 ? (
 
                                 images.map(image => (
 
-                                    <img src={"/api" + image.thumbnailurl} className="
+                                    <img
+                                        key={image.imageid}
+                                        src={"/api" + image.thumbnailurl}
+                                        className="
 
-                                        m-1
-                                        rounded-xl
-                                        shadow-[0_0px_10px_rgba(0,0,0,0.10)]
-                                    
-                                    "/>
+                                            m-1
+                                            rounded-xl
+                                            shadow-[0_0px_10px_rgba(0,0,0,0.10)]
+                                        
+                                        "
+                                    />
 
                                 ))
 

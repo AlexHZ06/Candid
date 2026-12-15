@@ -14,6 +14,7 @@ function PHeader({active}){
             pr-4
             h-15
             items-center
+            bg-white
         
         `}>
 

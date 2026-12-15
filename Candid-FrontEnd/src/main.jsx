@@ -26,10 +26,12 @@ import FormFill from './pages/fillForm'
 import BookingDetails from './pages/bookingDetails'
 import CchatPage from './pages/cchatPage'
 import PchatPage from './pages/pchatPage'
-import CHeader from './compnents/cheader'
 import ImageCard from './pages/imageCard'
 import PhotographerUser from './pages/photographerUser'
 import AlbumView from './pages/albumView'
+import ClientUser from './pages/clientUser'
+import Bookings from './pages/bookings'
+import ClientBookingDetails from './pages/clientBookingDetails'
 
 const router = createBrowserRouter([
 
@@ -55,11 +57,15 @@ const router = createBrowserRouter([
   {path:"/makeQuestion", element:<MakeQuestion/>},
   {path:"/fillform/:photographerid", element:<FormFill/>},
   {path:"/bookingdetails", element:<BookingDetails/>},
-  {path:"/Cchatpage", element:<CchatPage/>},
-  {path:"/Pchatpage", element:<PchatPage/>},
+  {path:"/cchatpage", element:<CchatPage/>},
+  {path:"/pchatpage", element:<PchatPage/>},
   {path:"/imagecard", element:<ImageCard/>},
   {path:"/photographeruser/:userid", element:<PhotographerUser/>},
-  {path:"/albumview", element:<AlbumView/>}
+  {path:"/albumview/:albumId/:albumName/:userid", element:<AlbumView/>},
+  {path:"/userpage/:userid", element:<ClientUser/>},
+  {path:"/clientbookings", element:<Bookings/>},
+  {path:"/clientbooking/:bookingid", element:<ClientBookingDetails/>}
+  
 
 ])
 

@@ -548,37 +548,6 @@ function AddImage(){
                         justify-between
                     
                     ">
-                        <div className="
-                        
-                            flex
-                            flex-row
-                        
-                        ">
-
-                        
-                            <select onChange={(e) => setActiveTag(e.target.value)} defaultValue={""} name="" className="
-                                border
-                                border-neutral-400
-                                rounded-xl
-                                hover:shadow-[0_0_10px_rgba(0,0,0,0.25)]
-                                focus:outline-none
-                                focus:ring-0
-                                focus:border-neutral-400
-                                mb-5    
-                            ">
-                                <option disabled value="">Tags</option>
-                                <option value="Style">Style</option>
-                                <option value="Lighting">Lighting</option>
-                                <option value="Mood">Mood</option>
-                                <option value="Setting">Setting</option>
-                                
-                            </select>
-                            <p className="
-                            
-                                pl-5
-                            
-                            ">total Tags: {mood.length + lighting.length + style.length} selected</p>
-                        </div>
                         <div>
                             <button onClick={clearTags} className="
                             
@@ -627,22 +596,7 @@ function AddImage(){
                             
                             ">Style: {style.length} selected</label>
                         </div>
-                        <div className="
-                        
-                            flex
-                            flex-row
-                            gap-1 
-                            justify-center
-                            pb-5
-                        
-                        ">
-                            <Radial active={style} onClick={()=>styleClick("Cinematic")} text={"Cinematic"}/>
-                            <Radial active={style} onClick={()=>styleClick("Minimalist")} text={"Minimalist"}/>
-                            <Radial active={style} onClick={()=>styleClick("Vintage")} text={"Vintage"}/>
-                            <Radial active={style} onClick={()=>styleClick("Dramatic")} text={"Dramatic"}/>
-                            <Radial active={style} onClick={()=>styleClick("Stylized")} text={"Stylized"}/>
-                            <Radial active={style} onClick={()=>styleClick("Contemporary")} text={"Contemporary"}/>
-                        </div>
+                      
                     </div>
                     <div className={`
                     

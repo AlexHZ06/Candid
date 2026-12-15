@@ -24,9 +24,9 @@ public class ChatsDbService {
 
     }
 
-    public void addChat(String message, long bookingId, LocalDateTime timestamp) {
+    public void addChat(ChatsTableEntity chatsTableEntity) {
 
-        int result = chatsTableRepo.addChat(message, bookingId, timestamp);
+        int result = chatsTableRepo.addChat(chatsTableEntity);
         if(result == 0) {
 
             throw new RuntimeException("can not add chat");

@@ -14,12 +14,18 @@ public class ChatsTableEntity {
     private String chatmessage;
     private long bookingid;
     private Timestamp timesent;
+    private long userid;
 
-    public ChatsTableEntity(long chatid, String chatmessage, long bookingid, Timestamp timesent) {
+    public ChatsTableEntity(long chatid, String chatmessage, long bookingid, Timestamp timesent, long userid) {
         this.chatid = chatid;
         this.chatmessage = chatmessage;
         this.bookingid = bookingid;
         this.timesent = timesent;
+        this.userid = userid;
+    }
+
+    public long getUserid() {
+        return userid;
     }
 
     public long getChatid() {

@@ -196,9 +196,7 @@ function ImageCard() {
                 ">
 
                     <div className="flex-1">
-                        <img
-                            src={image.photourl}
-                            className="
+                        <img src={image.photourl} className="
                             
                                 w-full 
                                 h-150
@@ -254,11 +252,23 @@ function ImageCard() {
                                         {image.photoname}
                                     </p>
                                     <p>
-                                        by {user?.firstname} {user?.lastname} : {image.dateposted}
+                                        by {user?.firstname} {user?.lastname} : {image.dateposted?.split("-").reverse().join("-")}
                                     </p>
                                 </div>
                                 <div>
-                                    <button className="
+                                    <button onClick={()=>{
+
+                                        navigate(`/photographeruser/${image.userid}`,{
+
+                                            state:{
+
+                                                profile:profile
+
+                                            }
+
+                                        })
+
+                                    }} className="
                                     
                                         text-neutral-600
                                         hover:text-black
@@ -306,6 +316,8 @@ function ImageCard() {
                             flex 
                             gap-3
                             pt-5
+                            2xl:flex-row
+                            flex-col
 
                         ">
                             <div className="
@@ -313,7 +325,7 @@ function ImageCard() {
                                 flex 
                                 items-center 
                                 gap-2
-                                border
+                                2xl:border
                                 rounded-xl
                                 pl-3
                                 pr-3
@@ -323,8 +335,10 @@ function ImageCard() {
                             ">
                                 <img className="
 
-                                    w-[2vh] 
-                                    h-[2vh]
+                                    2xl:w-[2vh] 
+                                    2xl:h-[2vh]
+                                    w-[3vh]
+                                    h-[3vh]
 
                                 " 
                                 src={phone} />
@@ -340,13 +354,15 @@ function ImageCard() {
                                 pl-3
                                 pr-3
                                 border-neutral-500
-                                border
+                                2xl:border
 
                             ">
                                 <img className="
 
-                                    w-[2vh] 
-                                    h-[2vh]
+                                    2xl:w-[2vh] 
+                                    2xl:h-[2vh]
+                                    w-[3vh]
+                                    h-[3vh]
 
                                 " 
                                 src={mail} />
@@ -361,13 +377,15 @@ function ImageCard() {
                                 pl-3
                                 pr-3
                                 border-neutral-500
-                                border
+                                2xl:border
 
                             ">
                                 <img className="
 
-                                    w-[2vh] 
-                                    h-[2vh]
+                                    2xl:w-[2vh] 
+                                    2xl:h-[2vh]
+                                    w-[3vh]
+                                    h-[3vh]
 
                                 " 
                                 src={price} />
@@ -398,13 +416,14 @@ function ImageCard() {
                                     bg-black
                                     text-white
                                     rounded-xl
-                                    w-[20vh]
+                                    2xl:w-[20vh]
                                     h-10
                                     flex
                                     items-center
                                     justify-center
                                     hover:bg-gray-900
-        
+                                    2xl:p-0
+                                    p-3
                                     transition
                                     duration-100
 

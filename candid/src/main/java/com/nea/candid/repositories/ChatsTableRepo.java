@@ -18,14 +18,16 @@ public class ChatsTableRepo {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public int addChat(String message, long bookingId, LocalDateTime timesent){
+    public int addChat(ChatsTableEntity chatsTableEntity) {
 
         String sql = """
-                insert into chatstable(chatmessage, bookingid, timesent)
-                values(?, ?, ?)
+                insert into chatstable(chatmessage, bookingid, timesent, userid)
+                values(?, ?, ?, ?)
                 """;
 
-        return jdbcTemplate.update(sql, message, bookingId, timesent);
+        LocalDateTime timestamp = LocalDateTime.now();
+
+        return jdbcTemplate.update(sql, chatsTableEntity.getChatmessage(), chatsTableEntity.getBookingid(), timestamp, chatsTableEntity.getUserid());
 
     }
 
@@ -43,10 +45,11 @@ public class ChatsTableRepo {
                     rs.getLong("chatid"),
                     rs.getString("chatmessage"),
                     rs.getLong("bookingid"),
-                    rs.getTimestamp("timesent")
+                    rs.getTimestamp("timesent"),
+                    rs.getLong("userid")
             );
 
-        });
+        }, bookingid);
 
     }
 

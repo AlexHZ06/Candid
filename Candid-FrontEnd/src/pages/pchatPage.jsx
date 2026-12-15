@@ -1,18 +1,375 @@
 import CHeader from "../compnents/cheader"
 import user from "../resources/user.png"
 import send from "../resources/send_16682202.png"
+import { useLocation } from "react-router-dom"
+import { useEffect, useRef, useState } from "react"
+import PHeader from "../compnents/pheader"
+import { jwtService } from "../logic/jwt"
+import { useNavigate } from "react-router-dom"
 
-function PchatPage(){
+function PchatPage() {
 
-    return(
+    const location = useLocation()
+    const booking = location.state.booking
+    const [userProfile, setUserProfile] = useState()
+    const textArea = useRef()
+    const jwt = new jwtService()
+    const [chats, setChats] = useState()
+    const navigate = useNavigate()
+
+    console.log(booking)
+
+    useEffect(() => {
+
+        fetch("/api/auth/getuserbyid", {
+
+            method: "POST",
+            headers: {
+
+                "Content-Type": "application/json",
+                auth: localStorage.getItem("jwt")
+
+            },
+            body: JSON.stringify({
+
+                userId: booking.clientid
+
+            })
+
+        }).then(response => response.json()).then(async data => {
+
+            if (!data.success) {
+
+                if (data.internalCode == 401) {
+
+                    let result = await jwt.requestJwt()
+                    if (result) {
+
+                        fetch("/api/auth/getuserbyid", {
+
+                            method: "POST",
+                            headers: {
+
+                                "Content-Type": "application/json",
+                                auth: localStorage.getItem("jwt")
+
+                            },
+                            body: JSON.stringify({
+
+                                userId: booking.clientid
+
+                            })
+
+                        }).then(res => res.json()).then(d => {
+
+                            if (d.success) {
+
+                                console.log(d.data)
+                                setUserProfile(d.data)
+
+                            }
+                            else {
+
+                                console.log("error")
+
+                            }
+
+                        })
+
+                    }
+
+                } else {
+
+                    console.log("error")
+
+                }
+
+            } else {
+
+                console.log(data.data)
+                setUserProfile(data.data)
+
+            }
+
+        })
+
+
+    }, [])
+
+    useEffect(() => {
+
+        fetch("/api/chat/getchats", {
+
+            method: "POST",
+            headers: {
+
+                "Content-Type": "application/json",
+                auth: localStorage.getItem("jwt")
+
+            },
+            body: JSON.stringify({
+
+                bookingId: booking.slotid
+
+            })
+
+        }).then(response => response.json()).then(async data => {
+
+            if (!data.success) {
+
+                if (data.internalCode == 401) {
+
+                    let result = await jwt.requestJwt()
+                    if (result) {
+
+                        fetch("/api/chat/getchats", {
+
+                            method: "POST",
+                            headers: {
+
+                                "Content-Type": "application/json",
+                                auth: localStorage.getItem("jwt")
+
+                            },
+                            body: JSON.stringify({
+
+                                bookingId: booking.slotid
+
+                            })
+
+                        }).then(res => res.json()).then(d => {
+
+                            if (d.success) {
+
+                                setChats(d.data)
+                                console.log(d.data)
+
+                            } else {
+
+                                console.log(error)
+
+                            }
+
+                        })
+
+                    }
+                } else {
+
+                    console.log("error")
+
+                }
+            }
+            else {
+
+                setChats(data.data)
+                console.log(data.data)
+
+            }
+
+        })
+
+    }, [])
+
+
+    useEffect(() => {
+
+        const interval = setInterval(() => {
+
+            fetch("/api/chat/getchats", {
+
+                method: "POST",
+                headers: {
+
+                    "Content-Type": "application/json",
+                    auth: localStorage.getItem("jwt")
+
+                },
+                body: JSON.stringify({
+
+                    bookingId: booking.slotid
+
+                })
+
+            }).then(response => response.json()).then(async data => {
+
+                if (!data.success) {
+
+                    if (data.internalCode == 401) {
+
+                        let result = await jwt.requestJwt()
+                        if (result) {
+
+                            fetch("/api/chat/getchats", {
+
+                                method: "POST",
+                                headers: {
+
+                                    "Content-Type": "application/json",
+                                    auth: localStorage.getItem("jwt")
+
+                                },
+                                body: JSON.stringify({
+
+                                    bookingId: booking.slotid
+
+                                })
+
+                            }).then(res => res.json()).then(d => {
+
+                                if (d.success) {
+
+                                    setChats(d.data)
+                                    console.log(d.data)
+
+                                } else {
+
+                                    console.log(error)
+
+                                }
+
+                            })
+
+                        }
+                    } else {
+
+                        console.log("error")
+
+                    }
+                }
+                else {
+
+                    setChats(data.data)
+                    console.log(data.data)
+
+                }
+
+            })
+
+
+        }, 2000)
+
+        return () => clearInterval(interval)
+
+    }, [])
+
+    function sendChat() {
+
+
+        let text = textArea.current.value
+
+        if (text == "") {
+
+            return
+
+        }
+
+        textArea.current.value = ""
+
+        fetch("/api/chat/addchat", {
+
+            method: "POST",
+            headers: {
+
+                "Content-Type": "application/json",
+                auth: localStorage.getItem("jwt")
+
+            },
+            body: JSON.stringify({
+
+                chatid: 0,
+                chatmessage: text,
+                timesent: 0,
+                bookingid: booking.slotid,
+                userid: jwt.decodeUserId()
+
+            })
+
+        }).then(response => response.json()).then(async data => {
+
+            if (!data.success) {
+
+                if (data.internalCode == 401) {
+
+                    let result = await jwt.requestJwt()
+                    if (result) {
+
+                        fetch("/api/chat/addchat", {
+
+                            method: "POST",
+                            headers: {
+
+                                "Content-Type": "application/json",
+                                auth: localStorage.getItem("jwt")
+
+                            },
+                            body: JSON.stringify({
+
+                                chatid: 0,
+                                chatmessage: text,
+                                timesent: 0,
+                                bookingid: booking.slotid,
+                                userid: jwt.decodeUserId
+
+                            })
+
+                        }).then(res => res.json()).then(d => {
+
+                            if (d.success) {
+
+                                console.log(d.data)
+                                setChats(d.data)
+
+                            } else {
+
+                                console.log("error")
+
+                            }
+
+                        })
+
+                    }
+
+                } else {
+
+                    console.log("error")
+
+                }
+
+            } else {
+
+                console.log(data.data)
+
+            }
+
+        })
+
+    }
+
+    function formatDate(timestamp) {
+
+        let date = new Date(timestamp)
+
+        return date.toLocaleString("en-GB", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        }).replace(",", "")
+
+    }
+
+    return (
 
         <div className="
         
-            w-screen 
-            min-h-screen 
+            w-full
+    h-dvh
+    overflow-hidden
         
         ">
-            <CHeader active={"Bookings"}/>
+            <PHeader active={"Bookings"} />
             <div className="
                 
                     flex
@@ -48,14 +405,21 @@ function PchatPage(){
                         
 
                     " src={user} />
-                    <p className="
-                    
-                        text-[2vh]
-                        ml-5
-                        font-semibold
-                        tracking-wider
-                    
-                    ">PlaceHolderName</p>    
+                    <div>
+                        <p className="
+                        
+                            text-[2vh]
+                            ml-5
+                            font-semibold
+                            tracking-wider
+                        
+                        ">{userProfile?.firstname} {userProfile?.lastname}</p>
+                        <p className="
+                        
+                            ml-5
+
+                        ">booking: {booking.dateofshoot.split("-").reverse().join("-")}</p>
+                    </div>
                     <div className="
                     
                         flex-1
@@ -65,7 +429,7 @@ function PchatPage(){
                         flex
                     
                     ">
-                        <button className="
+                        <button onClick={() => {navigate(-1)}} className="
                      
                             mr-2
                             mt-2
@@ -82,7 +446,7 @@ function PchatPage(){
                             active:border-neutral-200
                         
                         ">Back</button>
-                    </div>         
+                    </div>
                 </div>
                 <div className="
                 
@@ -95,29 +459,33 @@ function PchatPage(){
                     [&::-webkit-scrollbar]:hidden
                     [-ms-overflow-style:none]
                     scrollbar-width:none
+                    gap-5
                 ">
-                    <div className="
-                    
-        
-                        w-4/10
-                        h-20
-                        rounded-r-2xl
-                        border
-                        border-neutral-300
-                    
-                    ">
 
-                    </div>
-                    <div className="
-                    
-                        self-end
-                        w-4/10
-                        h-20
-                        rounded-l-2xl
-                        border
-                        border-neutral-300
-                    
-                    "></div>
+                    {chats?.map((chat) => (
+
+                        <div className={`
+            
+                            flex
+                            justify-between
+                            flex-col
+                            w-4/10
+                            shrink-0
+                            border
+                            border-neutral-300
+                            ${chat.userid == jwt.decodeUserId() ? "self-end rounded-l-2xl pl-3" : "rounded-r-2xl pl-3"}
+
+                        `}>
+                            <p>{chat.chatmessage}</p>
+                            <p className="
+                            
+                                text-neutral-500
+                                font-light
+                            
+                            ">{formatDate(chat.timesent)}</p>
+                        </div>
+
+                    ))}
                 </div>
                 <div className="
                 
@@ -131,7 +499,7 @@ function PchatPage(){
                     pt-3
                     
                 ">
-                    <textarea placeholder="Type message" className="
+                    <textarea ref={textArea} placeholder="Type message" className="
 
                         
                         border
@@ -156,7 +524,7 @@ function PchatPage(){
                         pr-2
                     
                     ">
-                        <button className="
+                        <button onClick={sendChat} className="
 
                             
                             border-neutral-500
@@ -181,7 +549,7 @@ function PchatPage(){
 
 
                             
-                            " src={send}/>
+                            " src={send} />
                         </button>
                     </div>
                 </div>

@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Repository
@@ -165,6 +166,64 @@ public class UsersTableRepo {
 
 
     }
+
+
+    public List<UsersTableEntity> getPhotographers(String category, float minPrice, float maxPrice, List<Long> validPhotographers) {
+
+        StringBuilder sql = new StringBuilder("""
+            SELECT *
+            FROM userstable, catpricetable
+            WHERE userstable.userid = catpricetable.userid
+            AND userstable.usertype = 'photographer'
+            AND catpricetable.category = ?
+            """);
+
+        List<Object> params = new ArrayList<>();
+        params.add(category);
+
+        if (minPrice != -1) {
+
+            sql.append(" AND catpricetable.avprice >= ? ");
+
+            params.add(minPrice);
+        }
+
+        if (maxPrice != -1) {
+
+            sql.append(" AND catpricetable.avprice <= ? ");
+
+            params.add(maxPrice);
+        }
+
+        if (!validPhotographers.isEmpty()) {
+
+            sql.append(" AND userstable.userid IN (");
+
+            sql.append(String.join(", ", Collections.nCopies(validPhotographers.size(), "?")));
+
+            sql.append(") ");
+
+            params.addAll(validPhotographers);
+        }
+
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
+
+            return new UsersTableEntity(
+                    rs.getLong("userid"),
+                    rs.getString("username"),
+                    rs.getString("firstname"),
+                    rs.getString("lastname"),
+                    rs.getString("usertype"),
+                    rs.getString("email"),
+                    rs.getString("hashedpassword"),
+                    rs.getDate("datejoined"),
+                    rs.getString("phone")
+            );
+
+        }, params.toArray());
+    }
+
+
 
 }
 
